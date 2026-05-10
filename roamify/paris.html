@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROAMIFY | PARIS ITINERARY</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--dark:#020617;--maroon:#5a000f;--red:#a10014;--bred:#d90416;--orange:#f25c05;--amber:#f59e0b;--gold:#ffb703;}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--dark);color:white;overflow-x:hidden;}
+::-webkit-scrollbar{width:6px;}::-webkit-scrollbar-track{background:var(--dark);}::-webkit-scrollbar-thumb{background:var(--orange);border-radius:3px;}
+
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 60px;background:rgba(2,6,23,0.85);backdrop-filter:blur(12px);position:sticky;top:0;z-index:999;border-bottom:1px solid rgba(255,183,3,0.15);}
+.logo{font-family:'Playfair Display',serif;font-size:26px;font-weight:900;letter-spacing:4px;background:linear-gradient(90deg,var(--gold),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+nav a{margin:0 10px;color:rgba(255,255,255,0.75);text-decoration:none;font-size:13px;font-weight:600;letter-spacing:1.5px;padding:8px 16px;border-radius:20px;transition:all 0.25s;}
+nav a:hover{color:white;background:rgba(242,92,5,0.2);}
+
+.dest-hero{
+    min-height:55vh; display:flex; flex-direction:column; justify-content:flex-end;
+    padding:60px; position:relative; overflow:hidden;
+    background:
+        radial-gradient(ellipse at 30% 50%,rgba(90,0,15,0.7) 0%,transparent 60%),
+        radial-gradient(ellipse at 80% 20%,rgba(242,92,5,0.3) 0%,transparent 50%),
+        linear-gradient(160deg,var(--dark),#1a0008);
+}
+.dest-hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px,rgba(255,183,3,0.06) 1px,transparent 0);background-size:40px 40px;}
+.back-link{
+    display:inline-flex;align-items:center;gap:8px;
+    color:rgba(255,255,255,0.5);text-decoration:none;
+    font-size:12px;letter-spacing:2px;font-weight:600;
+    margin-bottom:24px;transition:color 0.2s;
+}
+.back-link:hover{color:var(--gold);}
+.hero-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:3px;color:var(--orange);border:1px solid rgba(242,92,5,0.4);padding:5px 16px;border-radius:20px;margin-bottom:16px;}
+.dest-hero h1{font-family:'Playfair Display',serif;font-size:clamp(42px,7vw,80px);font-weight:900;line-height:1.05;margin-bottom:8px;}
+.dest-hero h1 em{font-style:italic;background:linear-gradient(135deg,var(--gold),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.dest-hero-sub{color:rgba(255,255,255,0.5);font-size:16px;letter-spacing:0.5px;}
+
+.info-strip{
+    display:flex;flex-wrap:wrap;gap:0;
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:16px; overflow:hidden;
+    margin:40px 60px;
+}
+.info-item{
+    flex:1;min-width:160px;padding:24px 28px;
+    border-right:1px solid rgba(255,255,255,0.08);
+    transition:background 0.2s;
+}
+.info-item:last-child{border-right:none;}
+.info-item:hover{background:rgba(242,92,5,0.06);}
+.info-label{font-size:10px;font-weight:700;letter-spacing:2.5px;color:rgba(255,255,255,0.35);margin-bottom:8px;}
+.info-value{font-size:15px;font-weight:700;color:var(--gold);}
+
+.section{padding:20px 60px 70px;}
+.section-title{font-family:'Playfair Display',serif;font-size:32px;font-weight:700;margin-bottom:32px;}
+.section-title em{font-style:italic;background:linear-gradient(135deg,var(--gold),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+
+.timeline{position:relative;padding-left:32px;}
+.timeline::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--orange),rgba(242,92,5,0.1));}
+.day-card{
+    position:relative;margin-bottom:20px;
+    background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);
+    border-radius:16px;padding:24px 28px;
+    transition:all 0.3s;
+}
+.day-card:hover{border-color:rgba(242,92,5,0.3);background:rgba(242,92,5,0.05);transform:translateX(4px);}
+.day-card::before{
+    content:'';position:absolute;left:-39px;top:28px;
+    width:14px;height:14px;border-radius:50%;
+    background:linear-gradient(135deg,var(--orange),var(--gold));
+    box-shadow:0 0 0 4px rgba(242,92,5,0.15);
+}
+.day-number{font-size:11px;font-weight:700;letter-spacing:2px;color:var(--orange);margin-bottom:6px;}
+.day-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;margin-bottom:8px;}
+.day-desc{font-size:14px;color:rgba(255,255,255,0.55);line-height:1.7;}
+
+.book-wrap{padding:0 60px 70px;}
+.book-cta{
+    background:linear-gradient(135deg,rgba(90,0,15,0.5),rgba(242,92,5,0.15));
+    border:1px solid rgba(242,92,5,0.3);
+    border-radius:20px;padding:40px;
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;
+}
+.book-cta-text h3{font-family:'Playfair Display',serif;font-size:28px;margin-bottom:6px;}
+.book-cta-text p{color:rgba(255,255,255,0.5);font-size:14px;}
+.btn-primary{padding:15px 40px;background:linear-gradient(135deg,var(--orange),var(--gold));color:var(--dark);font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;letter-spacing:2px;border:none;border-radius:50px;cursor:pointer;transition:all 0.3s;box-shadow:0 8px 30px rgba(242,92,5,0.4);}
+.btn-primary:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 14px 40px rgba(242,92,5,0.5);}
+
+footer{background:#000;padding:28px 60px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,0.06);}
+.footer-logo{font-family:'Playfair Display',serif;font-size:20px;font-weight:900;letter-spacing:3px;background:linear-gradient(90deg,var(--gold),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+footer p{font-size:12px;color:rgba(255,255,255,0.25);letter-spacing:1px;}
+
+@media(max-width:768px){
+    header{padding:16px 24px;} .dest-hero{padding:40px 24px;}
+    .info-strip{margin:24px 24px;} .info-item{min-width:140px;}
+    .section,.book-wrap{padding-left:24px;padding-right:24px;}
+    .book-cta{flex-direction:column;text-align:center;}
+    footer{flex-direction:column;gap:10px;text-align:center;}
+}
+
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">ROAMIFY</div>
+    <nav>
+        <a href="sample.html#home">HOME</a>
+        <a href="destination.html">DESTINATIONS</a>
+        <a href="sample.html#packages">BOOKING</a>
+        <a href="mytrips.html">✈ MY TRIPS</a>
+        <a href="sample.html#contact">CONTACT</a>
+    </nav>
+</header>
+
+<div class="dest-hero">
+    <div class="hero-tag">EUROPE TOUR · FRANCE</div>
+    <h1>Paris<br><em>City of Love</em></h1>
+    <p class="dest-hero-sub">Paris, France</p>
+</div>
+
+<div class="info-strip">
+    <div class="info-item"><div class="info-label">DURATION</div><div class="info-value">4 NIGHTS 5 DAYS</div></div>
+    <div class="info-item"><div class="info-label">TOUR TYPE</div><div class="info-value">CITY TOUR</div></div>
+    <div class="info-item"><div class="info-label">STARTING FROM</div><div class="info-value">₹85,000 / PERSON</div></div>
+    <div class="info-item"><div class="info-label">LANGUAGE</div><div class="info-value">ENGLISH</div></div>
+    <div class="info-item"><div class="info-label">BEST TIME</div><div class="info-value">APR – JUN</div></div>
+</div>
+
+<section class="section">
+<h2 class="section-title">Day-by-Day <em>Itinerary</em></h2>
+<div class="timeline">
+
+<div class="day-card"><div class="day-number">DAY 01</div><div class="day-title">Arrival in Paris</div><div class="day-desc">Hotel check-in.</div></div>
+
+<div class="day-card"><div class="day-number">DAY 02</div><div class="day-title">City Tour</div><div class="day-desc">Eiffel Tower, Louvre Museum.</div></div>
+
+<div class="day-card"><div class="day-number">DAY 03</div><div class="day-title">Seine Cruise</div><div class="day-desc">Boat ride along Seine river.</div></div>
+
+<div class="day-card"><div class="day-number">DAY 04</div><div class="day-title">Shopping</div><div class="day-desc">Champs-Élysées and cafes.</div></div>
+
+<div class="day-card"><div class="day-number">DAY 05</div><div class="day-title">Departure</div><div class="day-desc">Return journey.</div></div>
+
+</div>
+</section>
+
+<div class="book-wrap">
+<div class="book-cta">
+<div class="book-cta-text">
+<h3>Ready to Explore Paris?</h3>
+<p>Book now for best offers.</p>
+</div>
+<button class="btn-primary" onclick="window.location.href='sample.html#packages'">BOOK THIS TRIP →</button>
+</div>
+</div>
+
+<footer>
+<div class="footer-logo">ROAMIFY</div>
+<p>© 2025 ROAMIFY · TRAVEL REDEFINED</p>
+<p>KEEP EXPLORING THE WORLD</p>
+</footer>
+
+</body>
+</html>

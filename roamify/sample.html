@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROAMIFY | EXPLORE THE WORLD</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --dark:    #020617;
+    --maroon:  #5a000f;
+    --red:     #a10014;
+    --bred:    #d90416;
+    --orange:  #f25c05;
+    --amber:   #f59e0b;
+    --gold:    #ffb703;
+    --white:   #ffffff;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--dark);
+    color: var(--white);
+    overflow-x: hidden;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--dark); }
+::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 3px; }
+
+/* ══════════ HEADER ══════════ */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 60px;
+    background: rgba(2, 6, 23, 0.85);
+    backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    border-bottom: 1px solid rgba(255,183,3,0.15);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    background: linear-gradient(90deg, var(--gold), var(--orange));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+nav { display: flex; gap: 10px; align-items: center; }
+
+nav a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    transition: all 0.25s;
+}
+
+nav a:hover {
+    color: var(--white);
+    background: rgba(242,92,5,0.2);
+}
+
+nav .nav-book {
+    background: linear-gradient(135deg, var(--orange), var(--gold));
+    color: var(--dark);
+    padding: 9px 22px;
+    border-radius: 20px;
+}
+
+nav .nav-book:hover {
+    transform: scale(1.05);
+    background: linear-gradient(135deg, var(--gold), var(--orange));
+    color: var(--dark);
+}
+
+/* ══════════ HERO ══════════ */
+.hero {
+    min-height: 94vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 20px;
+    position: relative;
+    background:
+        radial-gradient(ellipse at 20% 50%, rgba(90,0,15,0.6) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(242,92,5,0.3) 0%, transparent 50%),
+        radial-gradient(ellipse at 60% 80%, rgba(161,0,20,0.4) 0%, transparent 50%),
+        linear-gradient(160deg, var(--dark) 0%, #1a0008 50%, #0d0200 100%);
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(circle at 1px 1px, rgba(255,183,3,0.08) 1px, transparent 0);
+    background-size: 40px 40px;
+    pointer-events: none;
+}
+
+.hero-eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: var(--gold);
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 9vw, 110px);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -1px;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.4s forwards;
+}
+
+.hero h1 span.outline {
+    -webkit-text-stroke: 2px var(--gold);
+    -webkit-text-fill-color: transparent;
+}
+
+.hero h1 span.filled {
+    background: linear-gradient(135deg, var(--gold), var(--orange));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-sub {
+    font-size: 18px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.65);
+    letter-spacing: 1px;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.6s forwards;
+}
+
+.hero-cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.8s forwards;
+}
+
+.btn-primary {
+    padding: 15px 40px;
+    background: linear-gradient(135deg, var(--orange), var(--gold));
+    color: var(--dark);
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 8px 30px rgba(242,92,5,0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 14px 40px rgba(242,92,5,0.5);
+}
+
+.btn-outline {
+    padding: 14px 38px;
+    background: transparent;
+    color: var(--white);
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    border: 1.5px solid rgba(255,255,255,0.3);
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-3px);
+}
+
+.hero-stats {
+    display: flex;
+    gap: 60px;
+    margin-top: 70px;
+    opacity: 0;
+    animation: fadeUp 0.9s 1.0s forwards;
+}
+
+.stat { text-align: center; }
+.stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--gold), var(--orange));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.stat-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.45);
+    margin-top: 4px;
+}
+
+/* ══════════ SECTION ══════════ */
+.section {
+    padding: 90px 60px;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--orange);
+    border: 1px solid rgba(242,92,5,0.4);
+    padding: 5px 16px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.section-title em {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--gold), var(--orange));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ══════════ DESTINATION CARDS ══════════ */
+.dest-bg {
+    background:
+        radial-gradient(ellipse at 0% 0%, rgba(90,0,15,0.5) 0%, transparent 50%),
+        radial-gradient(ellipse at 100% 100%, rgba(242,92,5,0.2) 0%, transparent 50%),
+        linear-gradient(180deg, #020617, #0d0005, #020617);
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 28px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.dest-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    cursor: pointer;
+    position: relative;
+}
+
+.dest-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(242,92,5,0.4);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(242,92,5,0.2);
+}
+
+.card-img-wrap {
+    position: relative;
+    overflow: hidden;
+    height: 200px;
+}
+
+.dest-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.dest-card:hover img { transform: scale(1.08); }
+
+.card-img-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(2,6,23,0.7) 0%, transparent 60%);
+}
+
+.card-tag {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: rgba(2,6,23,0.75);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,183,3,0.3);
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 4px 10px;
+    border-radius: 10px;
+}
+
+.card-body { padding: 20px 22px 22px; }
+
+.card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--white);
+}
+
+.card-meta {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.5px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.card-price {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+}
+
+.card-price span {
+    display: block;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1.1;
+}
+
+.card-view-btn {
+    padding: 9px 20px;
+    background: linear-gradient(135deg, var(--orange), var(--gold));
+    color: var(--dark);
+    font-family: 'Outfit', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.25s;
+}
+
+.card-view-btn:hover {
+    transform: scale(1.07);
+    box-shadow: 0 6px 20px rgba(242,92,5,0.4);
+}
+
+/* ══════════ BOOKING ══════════ */
+.booking-bg {
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(161,0,20,0.35) 0%, transparent 60%),
+        linear-gradient(180deg, #020617, #0a0003, #020617);
+}
+
+.booking-wrap {
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+.booking-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(20px);
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+}
+
+.booking-card .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.field-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 6px;
+}
+
+.booking-card input,
+.booking-card select {
+    width: 100%;
+    padding: 14px 18px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    color: var(--white);
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.25s;
+    -webkit-appearance: none;
+}
+
+.booking-card select option { background: #1a0008; color: white; }
+
+.booking-card input::placeholder { color: rgba(255,255,255,0.3); }
+
+.booking-card input:focus,
+.booking-card select:focus {
+    border-color: var(--orange);
+    background: rgba(242,92,5,0.08);
+    box-shadow: 0 0 0 3px rgba(242,92,5,0.12);
+}
+
+.booking-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.08);
+    margin: 20px 0;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--orange), var(--gold));
+    color: var(--dark);
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 8px 25px rgba(242,92,5,0.35);
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 35px rgba(242,92,5,0.45);
+}
+
+#otpSection {
+    display: none;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 14px;
+}
+
+#timerText {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+#resendBtn { display: none; background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.7); }
+#resendBtn:hover { background: rgba(255,255,255,0.14); color: white; }
+
+#statusMsg {
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    min-height: 18px;
+    padding: 10px;
+    border-radius: 8px;
+    letter-spacing: 0.5px;
+}
+
+#statusMsg.success { background: rgba(34,197,94,0.12); color: #4ade80; border: 1px solid rgba(34,197,94,0.2); }
+#statusMsg.error   { background: rgba(239,68,68,0.12);  color: #f87171; border: 1px solid rgba(239,68,68,0.2); }
+#statusMsg.info    { background: rgba(242,92,5,0.12);   color: var(--gold); border: 1px solid rgba(242,92,5,0.2); }
+
+/* ══════════ CONTACT ══════════ */
+.contact-bg {
+    background: linear-gradient(180deg, #020617, #0d0005);
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    max-width: 900px;
+    margin: 0 auto;
+    align-items: center;
+}
+
+.contact-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.contact-info p {
+    color: rgba(255,255,255,0.5);
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.contact-icon {
+    width: 44px;
+    height: 44px;
+    background: rgba(242,92,5,0.15);
+    border: 1px solid rgba(242,92,5,0.3);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.contact-detail { font-size: 14px; color: rgba(255,255,255,0.7); }
+.contact-detail strong { color: white; display: block; font-size: 13px; letter-spacing: 1px; }
+
+.contact-badge {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 36px;
+    text-align: center;
+}
+
+.contact-badge h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.contact-badge p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 20px;
+}
+
+/* ══════════ FOOTER ══════════ */
+footer {
+    background: #000;
+    padding: 28px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--orange));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+footer p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 1px;
+}
+
+/* ══════════ ANIMATIONS ══════════ */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ══════════ RESPONSIVE ══════════ */
+@media (max-width: 768px) {
+    header { padding: 16px 24px; }
+    nav a { margin: 0 6px; font-size: 11px; }
+    .hero h1 { font-size: 48px; }
+    .hero-stats { gap: 30px; }
+    .section { padding: 60px 24px; }
+    .cards-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+    .booking-card { padding: 28px 22px; }
+    .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+}
+
+@media (max-width: 480px) {
+    .cards-grid { grid-template-columns: 1fr; }
+    .hero-stats { flex-wrap: wrap; justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ HEADER ══════════ -->
+<header>
+    <div class="logo">ROAMIFY</div>
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="destination.html">DESTINATIONS</a>
+        <a href="#contact">CONTACT</a>
+        <a href="mytrips.html" class="nav-mytrip">✈ MY TRIPS</a>
+        <a href="#packages" class="nav-book">BOOK NOW</a>
+        
+    </nav>
+</header>
+
+<!-- ══════════ HERO ══════════ -->
+<section id="home" class="hero">
+    <p class="hero-eyebrow">✦ PREMIUM TRAVEL EXPERIENCES ✦</p>
+    <h1>
+        <span class="filled">EXPLORE.</span><br>
+        <span class="outline">DISCOVER.</span><br>
+        TRAVEL.
+    </h1>
+    <p class="hero-sub">Not just trips — experiences that stay with you forever.</p>
+    <div class="hero-cta">
+        <button class="btn-primary" onclick="scrollToSection('dest')">✈ EXPLORE DESTINATIONS</button>
+        <button class="btn-outline" onclick="scrollToSection('packages')">BOOK A TRIP</button>
+    </div>
+    <div class="hero-stats">
+        <div class="stat">
+            <div class="stat-number">12+</div>
+            <div class="stat-label">DESTINATIONS</div>
+        </div>
+        <div class="stat">
+            <div class="stat-number">5K+</div>
+            <div class="stat-label">HAPPY TRAVELERS</div>
+        </div>
+        <div class="stat">
+            <div class="stat-number">8+</div>
+            <div class="stat-label">YEARS EXPERIENCE</div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════ DESTINATIONS ══════════ -->
+<section id="dest" class="section dest-bg">
+    <div class="section-header">
+        <div class="section-tag">HANDPICKED DESTINATIONS</div>
+        <h2 class="section-title">Where Will You <em>Wander Next?</em></h2>
+    </div>
+
+    <div class="cards-grid">
+
+        <div class="dest-card" onclick="goToPage('australia.html')">
+            <div class="card-img-wrap">
+                <img src="images/australia.webp" alt="Australia">
+                <div class="card-img-overlay"></div>
+                <span class="card-tag">7N 8D</span>
+            </div>
+            <div class="card-body">
+                <div class="card-name">Australia</div>
+                <div class="card-meta">📍 Sydney &amp; Melbourne</div>
+                <div class="card-footer">
+                    <div class="card-price">FROM <span>₹1,20,000</span></div>
+                    <button class="card-view-btn">VIEW →</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="dest-card" onclick="goToPage('bali.html')">
+            <div class="card-img-wrap">
+                <img src="images/bali.jpeg" alt="Bali">
+                <div class="card-img-overlay"></div>
+                <span class="card-tag">4N 5D</span>
+            </div>
+            <div class="card-body">
+                <div class="card-name">Bali</div>
+                <div class="card-meta">📍 Bali, Indonesia</div>
+                <div class="card-footer">
+                    <div class="card-price">FROM <span>₹45,000</span></div>
+                    <button class="card-view-btn">VIEW →</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="dest-card" onclick="goToPage('china.html')">
+            <div class="card-img-wrap">
+                <img src="images/china.jpeg" alt="China">
+                <div class="card-img-overlay"></div>
+                <span class="card-tag">6N 7D</span>
+            </div>
+            <div class="card-body">
+                <div class="card-name">China</div>
+                <div class="card-meta">📍 Beijing &amp; Shanghai</div>
+                <div class="card-footer">
+                    <div class="card-price">FROM <span>₹75,000</span></div>
+                    <button class="card-view-btn">VIEW →</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="dest-card" onclick="goToPage('dubai.html')">
+            <div class="card-img-wrap">
+                <img src="images/dubai.webp" alt="Dubai">
+                <div class="card-img-overlay"></div>
+                <span class="card-tag">5N 6D</span>
+            </div>
+            <div class="card-body">
+                <div class="card-name">Dubai</div>
+                <div class="card-meta">📍 Dubai &amp; Abu Dhabi</div>
+                <div class="card-footer">
+                    <div class="card-price">FROM <span>₹89,999</span></div>
+                    <button class="card-view-btn">VIEW →</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="dest-card" onclick="goToPage('germany.html')">
+            <div class="card-img-wrap">
+                <img src="images/germany.jpeg" alt="Germany">
+                <div class="card-img-overlay"></div>
+                <span class="card-tag">5N 6D</span>
+            </div>
+            <div class="card-body">
+                <div class="card-name">Germany</div>
+                <div class="card-meta">📍 Berlin &amp; Munich</div>
+                <div class="card-footer">
+                    <div class="card-price">FROM <span>₹95,000</span></div>
+                    <button class="card-view-btn">VIEW →</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="dest-card" onclick="goToPage('italy.html')">
+            <div class="card-img-wrap">
+                <img src="images/italy.jpeg" alt="Italy">
+                <div class="card-img-overlay"></div>
+                <span class="card-tag">5N 6D</span>
+            </div>
+            <div class="card-body">
+                <div class="card-name">Italy</div>
+                <div class="card-meta">📍 Rome &amp; Venice</div>
+                <div class="card-footer">
+                    <div class="card-price">FROM <span>₹98,000</span></div>
+                    <button class="card-view-btn">VIEW →</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="dest-card" onclick="goToPage('maldives.html')">
+            <div class="card-img-wrap">
+                <img src="images/maldives.jpg" alt="Maldives">
+                <div class="card-img-overlay"></div>
+                <span class="card-tag">6N 7D</span>
+            </div>
+            <div class="card-body">
+                <div class="card-name">Maldives</div>
+                <div class="card-meta">📍 Indian Ocean</div>
+                <div class="card-footer">
+                    <div class="card-price">FROM <span>₹99,999</span></div>
+                    <button class="card-view-btn">VIEW →</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="dest-card" onclick="goToPage('paris.html')">
+            <div class="card-img-wrap">
+                <img src="images/paris.jpeg" alt="Paris">
+                <div class="card-img-overlay"></div>
+                <span class="card-tag">4N 5D</span>
+            </div>
+            <div class="card-body">
+                <div class="card-name">Paris</div>
+                <div class="card-meta">📍 Paris, France</div>
+                <div class="card-footer">
+                    <div class="card-price">FROM <span>₹85,000</span></div>
+                    <button class="card-view-btn">VIEW →</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="dest-card" onclick="goToPage('srilanka.html')">
+            <div class="card-img-wrap">
+                <img src="images/srilanka.jpeg" alt="Sri Lanka">
+                <div class="card-img-overlay"></div>
+                <span class="card-tag">5N 6D</span>
+            </div>
+            <div class="card-body">
+                <div class="card-name">Sri Lanka</div>
+                <div class="card-meta">📍 Colombo &amp; Sigiriya</div>
+                <div class="card-footer">
+                    <div class="card-price">FROM <span>₹42,000</span></div>
+                    <button class="card-view-btn">VIEW →</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="dest-card" onclick="goToPage('switzerland.html')">
+            <div class="card-img-wrap">
+                <img src="images/Switzerland.webp" alt="Switzerland">
+                <div class="card-img-overlay"></div>
+                <span class="card-tag">6N 7D</span>
+            </div>
+            <div class="card-body">
+                <div class="card-name">Switzerland</div>
+                <div class="card-meta">📍 Zurich &amp; Lucerne</div>
+                <div class="card-footer">
+                    <div class="card-price">FROM <span>₹1,70,999</span></div>
+                    <button class="card-view-btn">VIEW →</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="dest-card" onclick="goToPage('thailand.html')">
+            <div class="card-img-wrap">
+                <img src="images/thailand.jpeg" alt="Thailand">
+                <div class="card-img-overlay"></div>
+                <span class="card-tag">5N 6D</span>
+            </div>
+            <div class="card-body">
+                <div class="card-name">Thailand</div>
+                <div class="card-meta">📍 Bangkok &amp; Chiang Mai</div>
+                <div class="card-footer">
+                    <div class="card-price">FROM <span>₹55,000</span></div>
+                    <button class="card-view-btn">VIEW →</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="dest-card" onclick="goToPage('usa.html')">
+            <div class="card-img-wrap">
+                <img src="images/usa.jpeg" alt="USA">
+                <div class="card-img-overlay"></div>
+                <span class="card-tag">8N 9D</span>
+            </div>
+            <div class="card-body">
+                <div class="card-name">USA</div>
+                <div class="card-meta">📍 New York &amp; Los Angeles</div>
+                <div class="card-footer">
+                    <div class="card-price">FROM <span>₹1,95,000</span></div>
+                    <button class="card-view-btn">VIEW →</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ══════════ BOOKING ══════════ -->
+<section id="packages" class="section booking-bg">
+    <div class="section-header">
+        <div class="section-tag">HASSLE-FREE BOOKING</div>
+        <h2 class="section-title">Book Your <em>Dream Trip</em></h2>
+    </div>
+
+    <div class="booking-wrap">
+        <div class="booking-card">
+
+            <div class="field-group">
+                <div>
+                    <div class="field-label">YOUR NAME</div>
+                    <input type="text" id="name" placeholder="Enter your full name">
+                </div>
+                <div>
+                    <div class="field-label">PHONE NUMBER</div>
+                    <input type="tel" id="phone" placeholder="10-digit mobile number" maxlength="10">
+                </div>
+                <div>
+                    <div class="field-label">DESTINATION</div>
+                    <select id="destination">
+                        <option value="">— Select a destination —</option>
+                        <option>AUSTRALIA</option>
+                        <option>BALI</option>
+                        <option>CHINA</option>
+                        <option>DUBAI</option>
+                        <option>GERMANY</option>
+                        <option>ITALY</option>
+                        <option>MALDIVES</option>
+                        <option>PARIS</option>
+                        <option>SRI LANKA</option>
+                        <option>SWITZERLAND</option>
+                        <option>THAILAND</option>
+                        <option>USA</option>
+                    </select>
+                </div>
+                <div>
+                    <div class="field-label">TRAVEL DATE</div>
+                    <input type="date" id="travel_date">
+                </div>
+                <div>
+                    <div class="field-label">NUMBER OF TRAVELLERS</div>
+                    <input type="number" id="num_people" placeholder="How many people?" min="1">
+                </div>
+            </div>
+
+            <button class="submit-btn" onclick="sendOTP()">SUBMIT →</button>
+
+            <p id="timerText"></p>
+            <button id="resendBtn" class="submit-btn" onclick="sendOTP()">RESEND OTP</button>
+
+            <div id="otpSection">
+                <div class="booking-divider"></div>
+                <div class="field-label">ENTER OTP</div>
+                <input type="text" id="otpInput" placeholder="6-digit OTP" maxlength="6">
+                <button class="submit-btn" onclick="verifyAndBook()">✅ VERIFY &amp; CONFIRM BOOKING</button>
+            </div>
+
+            <p id="statusMsg"></p>
+
+        </div>
+    </div>
+</section>
+
+<!-- ══════════ CONTACT ══════════ -->
+<section id="contact" class="section contact-bg">
+    <div class="section-header">
+        <div class="section-tag">GET IN TOUCH</div>
+        <h2 class="section-title">We're Here to <em>Help You</em></h2>
+    </div>
+
+    <div class="contact-grid">
+        <div class="contact-info">
+            <h3>Plan Your Perfect Journey</h3>
+            <p>Our travel experts are always ready to help you craft the most memorable trip of your life. Reach out anytime.</p>
+
+            <div class="contact-item">
+                <div class="contact-icon">✉️</div>
+                <div class="contact-detail">
+                    <strong>EMAIL US</strong>
+                    roamifytravel@gmail.com
+                </div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">📱</div>
+                <div class="contact-detail">
+                    <strong>CALL US</strong>
+                    +91 98766 54321
+                </div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">🕐</div>
+                <div class="contact-detail">
+                    <strong>WORKING HOURS</strong>
+                    Mon – Sat, 9AM – 7PM IST
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-badge">
+            <div style="font-size:52px;margin-bottom:12px;">✈️</div>
+            <h4>Ready to Take Off?</h4>
+            <p>Fill the booking form above or call us directly. We'll handle everything.</p>
+            <button class="btn-primary" onclick="scrollToSection('packages')">BOOK NOW</button>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+    <div class="footer-logo">ROAMIFY</div>
+    <p>© 2025 ROAMIFY · TRAVEL REDEFINED</p>
+    <p>KEEP EXPLORING THE WORLD</p>
+</footer>
+
+<script>
+function scrollToSection(id) {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+}
+function goToPage(page) {
+    window.location.href = page;
+}
+function setMsg(msg, type) {
+    const el = document.getElementById('statusMsg');
+    el.innerText = msg;
+    el.className = type;
+}
+
+function sendOTP() {
+    const phone = document.getElementById('phone').value.trim();
+    if (!/^[0-9]{10}$/.test(phone)) {
+        setMsg('Enter a valid 10-digit phone number.', 'error');
+        return;
+    }
+    setMsg('Sending OTP...', 'info');
+
+    const form = new FormData();
+    form.append('action', 'send_otp');
+    form.append('phone', phone);
+
+    fetch('otp.php', { method: 'POST', body: form })
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) {
+                setMsg('OTP sent! (Dev mode: ' + (data.otp || '') + ')', 'info');
+                document.getElementById('otpSection').style.display = 'flex';
+                startTimer();
+            } else {
+                setMsg(data.message, 'error');
+            }
+        })
+        .catch(() => setMsg('Server error. Make sure XAMPP is running.', 'error'));
+}
+
+function startTimer() {
+    let timeLeft = 15;
+    document.getElementById('resendBtn').style.display = 'none';
+    const timerEl = document.getElementById('timerText');
+    const t = setInterval(() => {
+        timerEl.innerText = 'RESEND OTP IN ' + timeLeft + 's';
+        timeLeft--;
+        if (timeLeft < 0) {
+            clearInterval(t);
+            timerEl.innerText = '';
+            document.getElementById('resendBtn').style.display = 'block';
+        }
+    }, 1000);
+}
+
+function verifyAndBook() {
+    const phone = document.getElementById('phone').value.trim();
+    const otp   = document.getElementById('otpInput').value.trim();
+    if (!otp) { setMsg('Please enter the OTP.', 'error'); return; }
+    setMsg('Verifying OTP...', 'info');
+
+    const form = new FormData();
+    form.append('action', 'verify_otp');
+    form.append('phone', phone);
+    form.append('otp', otp);
+
+    fetch('otp.php', { method: 'POST', body: form })
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) { saveBooking(); }
+            else { setMsg(data.message, 'error'); }
+        });
+}
+
+function saveBooking() {
+    const name        = document.getElementById('name').value.trim();
+    const phone       = document.getElementById('phone').value.trim();
+    const destination = document.getElementById('destination').value;
+    const num_people  = document.getElementById('num_people').value;
+    const travel_date = document.getElementById("travel_date").value;
+    if (!name || !phone || !destination || !num_people || !travel_date) {
+    alert("Please fill all fields");
+    return;
+}
+    setMsg('Saving your booking...', 'info');
+
+    const form = new FormData();
+    form.append('name',        name);
+    form.append('phone',       phone);
+    form.append('destination', destination);
+    form.append('num_people',  num_people);
+    form.append('travel_date', travel_date);
+    
+    fetch('save_booking.php', { method: 'POST', body: form })
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) {
+                setMsg('✅ Booking confirmed! Your ID: #' + data.booking_id, 'success');
+                document.getElementById('otpSection').style.display = 'none';
+            } else {
+                setMsg(data.message, 'error');
+            }
+        })
+        .catch(() => setMsg('Server error. Make sure XAMPP is running.', 'error'));
+}
+</script>
+
+</body>
+</html>

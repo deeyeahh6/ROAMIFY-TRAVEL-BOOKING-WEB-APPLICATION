@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROAMIFY | MY TRIPS</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--dark:#020617;--maroon:#5a000f;--red:#a10014;--bred:#d90416;--orange:#f25c05;--amber:#f59e0b;--gold:#ffb703;}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--dark);color:white;overflow-x:hidden;min-height:100vh;}
+::-webkit-scrollbar{width:6px;}::-webkit-scrollbar-track{background:var(--dark);}::-webkit-scrollbar-thumb{background:var(--orange);border-radius:3px;}
+
+/* ── HEADER ── */
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 60px;background:rgba(2,6,23,0.85);backdrop-filter:blur(12px);position:sticky;top:0;z-index:999;border-bottom:1px solid rgba(255,183,3,0.15);}
+.logo{font-family:'Playfair Display',serif;font-size:26px;font-weight:900;letter-spacing:4px;background:linear-gradient(90deg,var(--gold),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none;}
+nav{display:flex;gap:10px;align-items:center;}
+nav a{color:rgba(255,255,255,0.75);text-decoration:none;font-size:13px;font-weight:600;letter-spacing:1.5px;padding:8px 16px;border-radius:20px;transition:all 0.25s;}
+nav a:hover{color:white;background:rgba(242,92,5,0.2);}
+nav .nav-mytrip{background:linear-gradient(135deg,var(--orange),var(--gold));color:var(--dark) !important;padding:9px 22px;border-radius:20px;}
+nav .nav-mytrip:hover{transform:scale(1.05);background:linear-gradient(135deg,var(--gold),var(--orange));}
+
+/* ── PAGE HERO ── */
+.page-hero{
+    padding:70px 60px 50px;
+    position:relative;overflow:hidden;
+    background:
+        radial-gradient(ellipse at 20% 50%,rgba(90,0,15,0.6) 0%,transparent 60%),
+        radial-gradient(ellipse at 80% 20%,rgba(242,92,5,0.25) 0%,transparent 50%),
+        linear-gradient(160deg,var(--dark),#1a0008);
+}
+.page-hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px,rgba(255,183,3,0.06) 1px,transparent 0);background-size:40px 40px;pointer-events:none;}
+.page-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:3px;color:var(--orange);border:1px solid rgba(242,92,5,0.4);padding:5px 16px;border-radius:20px;margin-bottom:16px;}
+.page-hero h1{font-family:'Playfair Display',serif;font-size:clamp(36px,5vw,64px);font-weight:900;line-height:1.1;margin-bottom:10px;}
+.page-hero h1 em{font-style:italic;background:linear-gradient(135deg,var(--gold),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.page-hero p{color:rgba(255,255,255,0.5);font-size:15px;max-width:500px;}
+
+/* ── LOGIN BOX ── */
+#loginSection{
+    display:flex;justify-content:center;align-items:flex-start;
+    padding:60px 20px 80px;
+    min-height:60vh;
+}
+.login-card{
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:24px;
+    padding:48px 44px;
+    width:100%;max-width:460px;
+    box-shadow:0 24px 80px rgba(0,0,0,0.4);
+    position:relative;overflow:hidden;
+}
+.login-card::before{
+    content:'';position:absolute;top:-60px;right:-60px;
+    width:200px;height:200px;border-radius:50%;
+    background:radial-gradient(circle,rgba(242,92,5,0.12),transparent 70%);
+    pointer-events:none;
+}
+.login-card h2{font-family:'Playfair Display',serif;font-size:26px;margin-bottom:6px;}
+.login-card h2 em{font-style:italic;background:linear-gradient(135deg,var(--gold),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.login-card .sub{color:rgba(255,255,255,0.4);font-size:13px;margin-bottom:32px;}
+
+.field-label{font-size:11px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,0.4);margin-bottom:8px;}
+.field-wrap{position:relative;margin-bottom:20px;}
+.field-wrap input{
+    width:100%;padding:14px 18px;
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:12px;color:white;
+    font-family:'Outfit',sans-serif;font-size:15px;
+    outline:none;transition:border-color 0.2s;
+}
+.field-wrap input:focus{border-color:rgba(242,92,5,0.6);}
+.field-wrap input::placeholder{color:rgba(255,255,255,0.2);}
+
+.otp-row{display:flex;gap:10px;}
+.otp-row input{flex:1;}
+.btn-send-otp{
+    white-space:nowrap;
+    padding:14px 18px;
+    background:rgba(242,92,5,0.15);
+    border:1px solid rgba(242,92,5,0.4);
+    border-radius:12px;color:var(--orange);
+    font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;
+    cursor:pointer;transition:all 0.25s;letter-spacing:1px;
+}
+.btn-send-otp:hover{background:rgba(242,92,5,0.25);}
+.btn-send-otp:disabled{opacity:0.4;cursor:not-allowed;}
+
+#otpField{display:none;margin-top:4px;}
+
+.btn-primary{
+    width:100%;padding:15px;
+    background:linear-gradient(135deg,var(--orange),var(--gold));
+    color:var(--dark);font-family:'Outfit',sans-serif;
+    font-size:14px;font-weight:700;letter-spacing:2px;
+    border:none;border-radius:12px;cursor:pointer;
+    transition:all 0.3s;box-shadow:0 8px 30px rgba(242,92,5,0.35);
+    margin-top:8px;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(242,92,5,0.5);}
+.btn-primary:disabled{opacity:0.5;cursor:not-allowed;transform:none;}
+
+.msg{font-size:13px;margin-top:14px;padding:10px 14px;border-radius:8px;display:none;}
+.msg.error{background:rgba(217,4,22,0.15);border:1px solid rgba(217,4,22,0.3);color:#ff6b6b;}
+.msg.success{background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.25);color:#4ade80;}
+
+.countdown{font-size:12px;color:rgba(255,255,255,0.35);margin-top:6px;text-align:right;}
+
+/* ── TRIPS SECTION ── */
+#tripsSection{display:none;padding:0 60px 80px;}
+
+.trips-header{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:40px 0 32px;border-bottom:1px solid rgba(255,255,255,0.08);
+    margin-bottom:40px;flex-wrap:wrap;gap:16px;
+}
+.trips-header-left h2{font-family:'Playfair Display',serif;font-size:28px;margin-bottom:4px;}
+.trips-header-left h2 em{font-style:italic;background:linear-gradient(135deg,var(--gold),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.trips-header-left p{color:rgba(255,255,255,0.4);font-size:13px;}
+.btn-logout{
+    padding:10px 22px;background:transparent;
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:20px;color:rgba(255,255,255,0.5);
+    font-family:'Outfit',sans-serif;font-size:12px;font-weight:600;letter-spacing:1px;
+    cursor:pointer;transition:all 0.2s;
+}
+.btn-logout:hover{border-color:rgba(217,4,22,0.4);color:#ff6b6b;background:rgba(217,4,22,0.08);}
+
+/* ── STATS STRIP ── */
+.stats-strip{
+    display:flex;gap:16px;flex-wrap:wrap;margin-bottom:40px;
+}
+.stat-pill{
+    flex:1;min-width:140px;
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:14px;padding:20px 24px;
+    transition:background 0.2s;
+}
+.stat-pill:hover{background:rgba(242,92,5,0.06);}
+.stat-pill .s-val{font-family:'Playfair Display',serif;font-size:32px;font-weight:700;background:linear-gradient(135deg,var(--gold),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.stat-pill .s-label{font-size:11px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,0.35);margin-top:4px;}
+
+/* ── TRIP CARDS ── */
+.trips-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:24px;}
+
+.trip-card{
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:20px;overflow:hidden;
+    transition:all 0.3s;
+    position:relative;
+}
+.trip-card:hover{border-color:rgba(242,92,5,0.3);transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,0.4);}
+
+.trip-card-img{
+    height:170px;width:100%;object-fit:cover;display:block;
+    background:linear-gradient(135deg,#1a0008,#0d0200);
+}
+.trip-card-img-placeholder{
+    height:170px;
+    background:linear-gradient(135deg,rgba(90,0,15,0.5),rgba(242,92,5,0.15));
+    display:flex;align-items:center;justify-content:center;
+    font-size:42px;
+}
+
+.trip-card-body{padding:22px 24px;}
+
+.trip-status{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:10px;font-weight:700;letter-spacing:2px;
+    padding:4px 12px;border-radius:20px;margin-bottom:12px;
+}
+.trip-status.pending{background:rgba(245,158,11,0.15);color:#fbbf24;border:1px solid rgba(245,158,11,0.3);}
+.trip-status.confirmed{background:rgba(34,197,94,0.12);color:#4ade80;border:1px solid rgba(34,197,94,0.25);}
+.trip-status.cancelled{background:rgba(217,4,22,0.12);color:#f87171;border:1px solid rgba(217,4,22,0.25);}
+.status-dot{width:6px;height:6px;border-radius:50%;background:currentColor;}
+
+.trip-dest{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:4px;}
+.trip-location{font-size:12px;color:rgba(255,255,255,0.4);letter-spacing:0.5px;margin-bottom:18px;}
+
+.trip-meta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;}
+.trip-meta-item{
+    display:flex;align-items:center;gap:6px;
+    font-size:12px;color:rgba(255,255,255,0.5);
+    background:rgba(255,255,255,0.05);
+    padding:6px 12px;border-radius:20px;
+}
+.trip-meta-item svg{opacity:0.6;flex-shrink:0;}
+
+.trip-divider{height:1px;background:rgba(255,255,255,0.07);margin-bottom:16px;}
+
+.trip-footer{display:flex;justify-content:space-between;align-items:center;}
+.trip-price{font-size:18px;font-weight:700;background:linear-gradient(135deg,var(--gold),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.trip-price-label{font-size:10px;color:rgba(255,255,255,0.3);letter-spacing:1px;margin-bottom:2px;}
+.trip-id{font-size:11px;color:rgba(255,255,255,0.2);letter-spacing:1px;}
+
+/* ── EMPTY STATE ── */
+.empty-state{
+    text-align:center;padding:80px 20px;
+    color:rgba(255,255,255,0.25);
+}
+.empty-state .empty-icon{font-size:56px;margin-bottom:16px;opacity:0.4;}
+.empty-state h3{font-family:'Playfair Display',serif;font-size:24px;margin-bottom:8px;color:rgba(255,255,255,0.4);}
+.empty-state p{font-size:14px;line-height:1.7;max-width:320px;margin:0 auto 28px;}
+.btn-explore{
+    display:inline-block;padding:13px 32px;
+    background:linear-gradient(135deg,var(--orange),var(--gold));
+    color:var(--dark);font-size:13px;font-weight:700;letter-spacing:2px;
+    border-radius:50px;text-decoration:none;
+    transition:all 0.3s;box-shadow:0 8px 24px rgba(242,92,5,0.35);
+}
+.btn-explore:hover{transform:translateY(-2px);}
+
+/* ── LOADING ── */
+.loader{display:none;text-align:center;padding:60px 20px;}
+.spinner{
+    width:42px;height:42px;border-radius:50%;
+    border:3px solid rgba(255,255,255,0.08);
+    border-top-color:var(--orange);
+    animation:spin 0.8s linear infinite;
+    margin:0 auto 16px;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+.loader p{color:rgba(255,255,255,0.35);font-size:13px;letter-spacing:1px;}
+
+/* ── FOOTER ── */
+footer{background:#000;padding:28px 60px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,0.06);}
+.footer-logo{font-family:'Playfair Display',serif;font-size:20px;font-weight:900;letter-spacing:3px;background:linear-gradient(90deg,var(--gold),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+footer p{font-size:12px;color:rgba(255,255,255,0.25);letter-spacing:1px;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.fade-in{animation:fadeUp 0.5s ease forwards;}
+
+@media(max-width:768px){
+    header{padding:16px 24px;}
+    .page-hero{padding:50px 24px 36px;}
+    #tripsSection{padding:0 24px 60px;}
+    .trips-grid{grid-template-columns:1fr;}
+    .login-card{padding:32px 24px;}
+    footer{flex-direction:column;gap:10px;text-align:center;padding:24px;}
+    nav a:not(.nav-mytrip){display:none;}
+}
+</style>
+</head>
+<body>
+
+<header>
+    <a href="sample.html" class="logo">ROAMIFY</a>
+    <nav>
+        <a href="sample.html#home">HOME</a>
+        <a href="destination.html">DESTINATIONS</a>
+        <a href="sample.html#packages">BOOKING</a>
+        <a href="sample.html#contact">CONTACT</a>
+    </nav>
+</header>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+    <div class="page-tag">TRAVEL HISTORY</div>
+    <h1>My <em>Trips</em></h1>
+    <p>View all your booked journeys and upcoming adventures in one place.</p>
+</div>
+
+<!-- LOGIN SECTION -->
+<div id="loginSection">
+    <div class="login-card">
+        <h2>Verify <em>Identity</em></h2>
+        <p class="sub">Enter your registered phone number to view your bookings.</p>
+
+        <div class="field-label">PHONE NUMBER</div>
+        <div class="field-wrap">
+            <div class="otp-row">
+                <input type="tel" id="phoneInput" maxlength="10" placeholder="10-digit mobile number" />
+                <button class="btn-send-otp" id="sendOtpBtn" onclick="sendOTP()">SEND OTP</button>
+            </div>
+        </div>
+
+        <div id="otpField">
+            <div class="field-label">ENTER OTP</div>
+            <div class="field-wrap">
+                <input type="text" id="otpInput" maxlength="6" placeholder="6-digit OTP" />
+            </div>
+            <div class="countdown" id="countdown"></div>
+        </div>
+
+        <button class="btn-primary" id="verifyBtn" onclick="verifyAndFetch()" style="display:none;">
+            VIEW MY TRIPS →
+        </button>
+
+        <div class="msg" id="loginMsg"></div>
+    </div>
+</div>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+    <div class="spinner"></div>
+    <p>FETCHING YOUR TRIPS...</p>
+</div>
+
+<!-- TRIPS SECTION -->
+<div id="tripsSection">
+
+    <div class="trips-header">
+        <div class="trips-header-left">
+            <h2>Welcome back, <em id="travelerName">Traveller</em></h2>
+            <p id="tripCountLabel">Here are all your booked adventures.</p>
+        </div>
+        <button class="btn-logout" onclick="logout()">⇠ LOGOUT</button>
+    </div>
+
+    <div class="stats-strip" id="statsStrip"></div>
+    <div class="trips-grid" id="tripsGrid"></div>
+
+</div>
+
+<footer>
+    <div class="footer-logo">ROAMIFY</div>
+    <p>© 2025 ROAMIFY · TRAVEL REDEFINED</p>
+    <p>KEEP EXPLORING THE WORLD</p>
+</footer>
+
+<script>
+// ─── DESTINATION EMOJI MAP ───────────────────────────────────
+const destEmoji = {
+    'AUSTRALIA':'🦘','BALI':'🌴','CHINA':'🏯','DUBAI':'🏙️',
+    'GERMANY':'🏰','ITALY':'🍕','MALDIVES':'🏝️','PARIS':'🗼',
+    'SWITZERLAND':'🏔️','SRI LANKA':'🌿','THAILAND':'🛕','USA':'🗽'
+};
+
+// ─── OTP TIMER ────────────────────────────────────────────────
+let timerInterval = null;
+
+function startTimer(seconds) {
+    clearInterval(timerInterval);
+    const el = document.getElementById('countdown');
+    timerInterval = setInterval(() => {
+        seconds--;
+        if (seconds <= 0) {
+            clearInterval(timerInterval);
+            el.textContent = 'OTP expired. Request a new one.';
+            document.getElementById('sendOtpBtn').disabled = false;
+            document.getElementById('sendOtpBtn').textContent = 'RESEND';
+        } else {
+            el.textContent = `OTP expires in ${seconds}s`;
+        }
+    }, 1000);
+}
+
+// ─── SEND OTP ─────────────────────────────────────────────────
+async function sendOTP() {
+    const phone = document.getElementById('phoneInput').value.trim();
+    const msg   = document.getElementById('loginMsg');
+
+    if (!/^[0-9]{10}$/.test(phone)) {
+        showMsg('Enter a valid 10-digit phone number.', 'error');
+        return;
+    }
+
+    const btn = document.getElementById('sendOtpBtn');
+    btn.disabled = true;
+    btn.textContent = 'SENDING...';
+
+    const fd = new FormData();
+    fd.append('action', 'send_otp');
+    fd.append('phone', phone);
+
+    const res  = await fetch('get_bookings.php', { method: 'POST', body: fd });
+    const data = await res.json();
+
+    if (data.success) {
+        document.getElementById('otpField').style.display = 'block';
+        document.getElementById('verifyBtn').style.display = 'block';
+        document.getElementById('phoneInput').disabled = true;
+        btn.textContent = 'SENT ✓';
+        showMsg('OTP sent! (Dev mode: ' + data.otp + ')', 'success');
+        startTimer(900); // 15 min
+    } else {
+        showMsg(data.message, 'error');
+        btn.disabled = false;
+        btn.textContent = 'SEND OTP';
+    }
+}
+
+// ─── VERIFY + FETCH ───────────────────────────────────────────
+async function verifyAndFetch() {
+    const phone = document.getElementById('phoneInput').value.trim();
+    const otp   = document.getElementById('otpInput').value.trim();
+    const btn   = document.getElementById('verifyBtn');
+
+    if (!otp || otp.length !== 6) {
+        showMsg('Please enter the 6-digit OTP.', 'error');
+        return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'VERIFYING...';
+
+    const fd = new FormData();
+    fd.append('action', 'verify_and_fetch');
+    fd.append('phone', phone);
+    fd.append('otp', otp);
+
+    const res  = await fetch('get_bookings.php', { method: 'POST', body: fd });
+    const data = await res.json();
+
+    if (data.success) {
+        clearInterval(timerInterval);
+        document.getElementById('loginSection').style.display = 'none';
+        document.getElementById('loader').style.display = 'block';
+
+        setTimeout(() => {
+            document.getElementById('loader').style.display = 'none';
+            renderTrips(data.name, data.bookings);
+        }, 800);
+    } else {
+        showMsg(data.message, 'error');
+        btn.disabled = false;
+        btn.textContent = 'VIEW MY TRIPS →';
+    }
+}
+
+// ─── RENDER TRIPS ─────────────────────────────────────────────
+function renderTrips(name, bookings) {
+    document.getElementById('travelerName').textContent = name;
+
+    const section = document.getElementById('tripsSection');
+    section.style.display = 'block';
+    section.classList.add('fade-in');
+
+    const total   = bookings.length;
+    const pending  = bookings.filter(b => b.status === 'pending').length;
+    const confirmed= bookings.filter(b => b.status === 'confirmed').length;
+    const totalSpend = bookings
+        .filter(b => b.status !== 'cancelled' && b.price_inr)
+        .reduce((sum, b) => sum + parseFloat(b.price_inr) * parseInt(b.num_people), 0);
+
+    document.getElementById('tripCountLabel').textContent =
+        total === 0 ? "No trips booked yet — start exploring!" :
+        `You have ${total} booking${total > 1 ? 's' : ''} in total.`;
+
+    document.getElementById('statsStrip').innerHTML = `
+        <div class="stat-pill"><div class="s-val">${total}</div><div class="s-label">TOTAL TRIPS</div></div>
+        <div class="stat-pill"><div class="s-val">${confirmed}</div><div class="s-label">CONFIRMED</div></div>
+        <div class="stat-pill"><div class="s-val">${pending}</div><div class="s-label">PENDING</div></div>
+        <div class="stat-pill"><div class="s-val">₹${totalSpend > 0 ? (totalSpend/1000).toFixed(0)+'K' : '0'}</div><div class="s-label">TOTAL VALUE</div></div>
+    `;
+
+    const grid = document.getElementById('tripsGrid');
+
+    if (total === 0) {
+        grid.innerHTML = `
+            <div class="empty-state" style="grid-column:1/-1">
+                <div class="empty-icon">✈️</div>
+                <h3>No Trips Yet</h3>
+                <p>You haven't booked any trips yet. Start your journey today!</p>
+                <a href="destination.html" class="btn-explore">EXPLORE DESTINATIONS</a>
+            </div>`;
+        return;
+    }
+
+    grid.innerHTML = bookings.map(b => {
+        const destKey = b.destination.toUpperCase();
+        const emoji   = destEmoji[destKey] || '🌍';
+        const statusClass = b.status || 'pending';
+        const statusDot = '●';
+        const imgHTML = b.image_path
+            ? `<img class="trip-card-img" src="${b.image_path}" alt="${b.destination}" onerror="this.parentNode.innerHTML='<div class=\\'trip-card-img-placeholder\\'>${emoji}</div>'">`
+            : `<div class="trip-card-img-placeholder">${emoji}</div>`;
+
+        const dateStr = new Date(b.booking_date).toLocaleDateString('en-IN', {
+            day:'2-digit', month:'short', year:'numeric'
+        });
+
+        const price = b.price_inr
+            ? '₹' + (parseFloat(b.price_inr) * parseInt(b.num_people)).toLocaleString('en-IN')
+            : '—';
+        const perPerson = b.price_inr
+            ? '₹' + parseFloat(b.price_inr).toLocaleString('en-IN') + '/person'
+            : '';
+
+        return `
+        <div class="trip-card fade-in">
+            ${imgHTML}
+            <div class="trip-card-body">
+                <div class="trip-status ${statusClass}">
+                    <span class="status-dot"></span>
+                    ${statusClass.toUpperCase()}
+                </div>
+                <div class="trip-dest">${b.destination}</div>
+                <div class="trip-location">${b.location || '—'}</div>
+                <div class="trip-meta">
+                    <div class="trip-meta-item">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        ${dateStr}
+                    </div>
+                    <div class="trip-meta-item">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        ${b.num_people} ${parseInt(b.num_people) === 1 ? 'Person' : 'People'}
+                    </div>
+                    ${b.duration ? `<div class="trip-meta-item">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        ${b.duration}
+                    </div>` : ''}
+                    ${b.tour_type ? `<div class="trip-meta-item">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                        ${b.tour_type}
+                    </div>` : ''}
+                </div>
+                <div class="trip-divider"></div>
+                <div class="trip-footer">
+                    <div>
+                        <div class="trip-price-label">TOTAL COST</div>
+                        <div class="trip-price">${price}</div>
+                        ${perPerson ? `<div style="font-size:10px;color:rgba(255,255,255,0.25);margin-top:2px;">${perPerson}</div>` : ''}
+                    </div>
+                    <div class="trip-id">BOOKING #${String(b.id).padStart(4,'0')}</div>
+                </div>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+// ─── HELPERS ──────────────────────────────────────────────────
+function showMsg(text, type) {
+    const el = document.getElementById('loginMsg');
+    el.textContent = text;
+    el.className = 'msg ' + type;
+    el.style.display = 'block';
+}
+
+function logout() {
+    document.getElementById('tripsSection').style.display = 'none';
+    document.getElementById('loginSection').style.display = 'flex';
+    document.getElementById('phoneInput').value = '';
+    document.getElementById('phoneInput').disabled = false;
+    document.getElementById('otpInput').value = '';
+    document.getElementById('otpField').style.display = 'none';
+    document.getElementById('verifyBtn').style.display = 'none';
+    document.getElementById('sendOtpBtn').textContent = 'SEND OTP';
+    document.getElementById('sendOtpBtn').disabled = false;
+    document.getElementById('loginMsg').style.display = 'none';
+    document.getElementById('countdown').textContent = '';
+    clearInterval(timerInterval);
+}
+
+// Allow Enter key to trigger verify
+document.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+        const verifyBtn = document.getElementById('verifyBtn');
+        if (verifyBtn.style.display !== 'none') verifyAndFetch();
+    }
+});
+</script>
+
+</body>
+</html>

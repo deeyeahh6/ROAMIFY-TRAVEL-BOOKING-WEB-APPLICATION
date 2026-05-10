@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROAMIFY | ALL DESTINATIONS</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --dark:#020617; --maroon:#5a000f; --red:#a10014;
+    --bred:#d90416; --orange:#f25c05; --amber:#f59e0b; --gold:#ffb703;
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body { font-family:'Outfit',sans-serif; background:var(--dark); color:white; overflow-x:hidden; }
+::-webkit-scrollbar{width:6px;} ::-webkit-scrollbar-track{background:var(--dark);} ::-webkit-scrollbar-thumb{background:var(--orange);border-radius:3px;}
+
+header {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:18px 60px;
+    background:rgba(2,6,23,0.85); backdrop-filter:blur(12px);
+    position:sticky; top:0; z-index:999;
+    border-bottom:1px solid rgba(255,183,3,0.15);
+}
+.logo {
+    font-family:'Playfair Display',serif; font-size:26px; font-weight:900; letter-spacing:4px;
+    background:linear-gradient(90deg,var(--gold),var(--orange));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+nav a {
+    margin:0 10px; color:rgba(255,255,255,0.75); text-decoration:none;
+    font-size:13px; font-weight:600; letter-spacing:1.5px;
+    padding:8px 16px; border-radius:20px; transition:all 0.25s;
+}
+nav a:hover { color:white; background:rgba(242,92,5,0.2); }
+
+.page-hero {
+    padding: 80px 60px 60px;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(90,0,15,0.6) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 80%, rgba(242,92,5,0.2) 0%, transparent 50%),
+        linear-gradient(160deg, var(--dark), #1a0008, var(--dark));
+}
+.page-tag {
+    display:inline-block; font-size:11px; font-weight:700; letter-spacing:3px;
+    color:var(--orange); border:1px solid rgba(242,92,5,0.4);
+    padding:5px 16px; border-radius:20px; margin-bottom:16px;
+}
+.page-hero h1 {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(40px,6vw,72px); font-weight:900; line-height:1.1; margin-bottom:14px;
+}
+.page-hero h1 em {
+    font-style:italic;
+    background:linear-gradient(135deg,var(--gold),var(--orange));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+.page-hero p { color:rgba(255,255,255,0.5); font-size:16px; }
+
+/* Search / Filter bar */
+.filter-bar {
+    max-width:600px; margin:40px auto 0;
+    display:flex; gap:12px; flex-wrap:wrap; justify-content:center;
+}
+.filter-btn {
+    padding:8px 20px;
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.12);
+    color:rgba(255,255,255,0.6);
+    font-family:'Outfit',sans-serif; font-size:12px; font-weight:600;
+    letter-spacing:1px; border-radius:20px; cursor:pointer; transition:all 0.25s;
+}
+.filter-btn:hover, .filter-btn.active {
+    background:rgba(242,92,5,0.2); border-color:var(--orange); color:var(--gold);
+}
+
+/* Grid */
+.section { padding:70px 60px; }
+.cards-grid {
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr));
+    gap:28px; max-width:1300px; margin:0 auto;
+}
+
+.dest-card {
+    background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);
+    border-radius:20px; overflow:hidden;
+    transition:all 0.4s cubic-bezier(0.23,1,0.32,1);
+    cursor:pointer; position:relative;
+}
+.dest-card:hover {
+    transform:translateY(-10px); border-color:rgba(242,92,5,0.4);
+    box-shadow:0 24px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(242,92,5,0.2);
+}
+.card-img-wrap { position:relative; overflow:hidden; height:210px; }
+.dest-card img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.6s cubic-bezier(0.23,1,0.32,1); }
+.dest-card:hover img { transform:scale(1.08); }
+.card-img-overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(2,6,23,0.7) 0%,transparent 60%); }
+.card-tag {
+    position:absolute; top:14px; right:14px;
+    background:rgba(2,6,23,0.75); backdrop-filter:blur(8px);
+    border:1px solid rgba(255,183,3,0.3); color:var(--gold);
+    font-size:10px; font-weight:700; letter-spacing:1.5px;
+    padding:4px 10px; border-radius:10px;
+}
+.card-body { padding:20px 22px 22px; }
+.card-name { font-family:'Playfair Display',serif; font-size:22px; font-weight:700; margin-bottom:5px; }
+.card-meta { font-size:12px; color:rgba(255,255,255,0.45); margin-bottom:16px; }
+.card-footer { display:flex; align-items:center; justify-content:space-between; }
+.card-price { font-size:12px; color:rgba(255,255,255,0.4); }
+.card-price span { display:block; font-size:18px; font-weight:700; color:var(--gold); line-height:1.1; }
+.card-view-btn {
+    padding:9px 20px;
+    background:linear-gradient(135deg,var(--orange),var(--gold));
+    color:var(--dark); font-family:'Outfit',sans-serif;
+    font-size:12px; font-weight:700; letter-spacing:1px;
+    border:none; border-radius:20px; cursor:pointer; transition:all 0.25s;
+}
+.card-view-btn:hover { transform:scale(1.07); box-shadow:0 6px 20px rgba(242,92,5,0.4); }
+
+footer {
+    background:#000; padding:28px 60px;
+    display:flex; justify-content:space-between; align-items:center;
+    border-top:1px solid rgba(255,255,255,0.06);
+}
+.footer-logo {
+    font-family:'Playfair Display',serif; font-size:20px; font-weight:900; letter-spacing:3px;
+    background:linear-gradient(90deg,var(--gold),var(--orange));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+footer p { font-size:12px; color:rgba(255,255,255,0.25); letter-spacing:1px; }
+
+@media(max-width:768px){
+    header{padding:16px 24px;} .page-hero{padding:60px 24px 40px;}
+    .section{padding:50px 24px;} .cards-grid{grid-template-columns:1fr 1fr; gap:16px;}
+    footer{flex-direction:column;gap:10px;text-align:center;}
+}
+
+@media(max-width:480px){ .cards-grid{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">ROAMIFY</div>
+    <nav>
+        <a href="sample.html#home">HOME</a>
+        <a href="destination.html">DESTINATIONS</a>
+        <a href="mytrips.html" class="nav-mytrip">✈ MY TRIPS</a>
+        <a href="sample.html#contact">CONTACT</a>
+    </nav>
+</header>
+
+<div class="page-hero">
+    <div class="page-tag">12 DESTINATIONS WORLDWIDE</div>
+    <h1>All <em>Destinations</em></h1>
+    <p>Every corner of the world is waiting — pick yours.</p>
+    
+</div>
+
+<section class="section">
+    <div class="cards-grid">
+
+        <div class="dest-card" onclick="goToPage('australia.html')">
+            <div class="card-img-wrap">
+                <img src="images/australia.webp" alt="Australia">
+                <div class="card-img-overlay"></div>
+                <span class="card-tag">7N 8D</span>
+            </div>
+            <div class="card-body">
+                <div class="card-name">Australia</div>
+                <div class="card-meta">📍 Sydney &amp; Melbourne · Adventure Tour</div>
+                <div class="card-footer">
+                    <div class="card-price">FROM <span>₹1,20,000</span></div>
+                    <button class="card-view-btn">VIEW →</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="dest-card" onclick="goToPage('bali.html')">
+            <div class="card-img-wrap">
+                <img src="images/bali.jpeg" alt="Bali">
+                <div class="card-img-overlay"></div>
+                <span class="card-tag">4N 5D</span>
+            </div>
+            <div class="card-body">
+                <div class="card-name">Bali</div>
+                <div class="card-meta">📍 Bali, Indonesia · Leisure Trip</div>
+                <div class="card-footer">
+                    <div class="card-price">FROM <span>₹45,000</span></div>
+                    <button class="card-view-btn">VIEW →</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="dest-card" onclick="goToPage('china.html')">
+            <div class="card-img-wrap">
+                <img src="images/china.jpeg" alt="China">
+                <div class="card-img-overlay"></div>
+                <span class="card-tag">6N 7D</span>
+            </div>
+            <div class="card-body">
+                <div class="card-name">China</div>
+                <div class="card-meta">📍 Beijing &amp; Shanghai · City Tour</div>
+                <div class="card-footer">
+                    <div class="card-price">FROM <span>₹75,000</span></div>
+                    <button class="card-view-btn">VIEW →</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="dest-card" onclick="goToPage('dubai.html')">
+            <div class="card-img-wrap">
+                <img src="images/dubai.webp" alt="Dubai">
+                <div class="card-img-overlay"></div>
+                <span class="card-tag">5N 6D</span>
+            </div>
+            <div class="card-body">
+                <div class="card-name">Dubai</div>
+                <div class="card-meta">📍 Dubai &amp; Abu Dhabi · City Tour</div>
+                <div class="card-footer">
+                    <div class="card-price">FROM <span>₹89,999</span></div>
+                    <button class="card-view-btn">VIEW →</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="dest-card" onclick="goToPage('germany.html')">
+            <div class="card-img-wrap">
+                <img src="images/germany.jpeg" alt="Germany">
+                <div class="card-img-overlay"></div>
+                <span class="card-tag">5N 6D</span>
+            </div>
+            <div class="card-body">
+                <div class="card-name">Germany</div>
+                <div class="card-meta">📍 Berlin &amp; Munich · Euro Tour</div>
+                <div class="card-footer">
+                    <div class="card-price">FROM <span>₹95,000</span></div>
+                    <button class="card-view-btn">VIEW →</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="dest-card" onclick="goToPage('italy.html')">
+            <div class="card-img-wrap">
+                <img src="images/italy.jpeg" alt="Italy">
+                <div class="card-img-overlay"></div>
+                <span class="card-tag">5N 6D</span>
+            </div>
+            <div class="card-body">
+                <div class="card-name">Italy</div>
+                <div class="card-meta">📍 Rome &amp; Venice · Euro Tour</div>
+                <div class="card-footer">
+                    <div class="card-price">FROM <span>₹98,000</span></div>
+                    <button class="card-view-btn">VIEW →</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="dest-card" onclick="goToPage('maldives.html')">
+            <div class="card-img-wrap">
+                <img src="images/maldives.jpg" alt="Maldives">
+                <div class="card-img-overlay"></div>
+                <span class="card-tag">6N 7D</span>
+            </div>
+            <div class="card-body">
+                <div class="card-name">Maldives</div>
+                <div class="card-meta">📍 Indian Ocean · Leisure Trip</div>
+                <div class="card-footer">
+                    <div class="card-price">FROM <span>₹99,999</span></div>
+                    <button class="card-view-btn">VIEW →</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="dest-card" onclick="goToPage('paris.html')">
+            <div class="card-img-wrap">
+                <img src="images/paris.jpeg" alt="Paris">
+                <div class="card-img-overlay"></div>
+                <span class="card-tag">4N 5D</span>
+            </div>
+            <div class="card-body">
+                <div class="card-name">Paris</div>
+                <div class="card-meta">📍 Paris, France · Romantic Tour</div>
+                <div class="card-footer">
+                    <div class="card-price">FROM <span>₹85,000</span></div>
+                    <button class="card-view-btn">VIEW →</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="dest-card" onclick="goToPage('srilanka.html')">
+            <div class="card-img-wrap">
+                <img src="images/srilanka.jpeg" alt="Sri Lanka">
+                <div class="card-img-overlay"></div>
+                <span class="card-tag">5N 6D</span>
+            </div>
+            <div class="card-body">
+                <div class="card-name">Sri Lanka</div>
+                <div class="card-meta">📍 Colombo &amp; Sigiriya · Heritage Tour</div>
+                <div class="card-footer">
+                    <div class="card-price">FROM <span>₹42,000</span></div>
+                    <button class="card-view-btn">VIEW →</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="dest-card" onclick="goToPage('switzerland.html')">
+            <div class="card-img-wrap">
+                <img src="images/Switzerland.webp" alt="Switzerland">
+                <div class="card-img-overlay"></div>
+                <span class="card-tag">6N 7D</span>
+            </div>
+            <div class="card-body">
+                <div class="card-name">Switzerland</div>
+                <div class="card-meta">📍 Zurich &amp; Lucerne · Euro Tour</div>
+                <div class="card-footer">
+                    <div class="card-price">FROM <span>₹1,70,999</span></div>
+                    <button class="card-view-btn">VIEW →</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="dest-card" onclick="goToPage('thailand.html')">
+            <div class="card-img-wrap">
+                <img src="images/thailand.jpeg" alt="Thailand">
+                <div class="card-img-overlay"></div>
+                <span class="card-tag">5N 6D</span>
+            </div>
+            <div class="card-body">
+                <div class="card-name">Thailand</div>
+                <div class="card-meta">📍 Bangkok &amp; Chiang Mai · City &amp; Culture</div>
+                <div class="card-footer">
+                    <div class="card-price">FROM <span>₹55,000</span></div>
+                    <button class="card-view-btn">VIEW →</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="dest-card" onclick="goToPage('usa.html')">
+            <div class="card-img-wrap">
+                <img src="images/usa.jpeg" alt="USA">
+                <div class="card-img-overlay"></div>
+                <span class="card-tag">8N 9D</span>
+            </div>
+            <div class="card-body">
+                <div class="card-name">USA</div>
+                <div class="card-meta">📍 New York &amp; Los Angeles · Adventure Tour</div>
+                <div class="card-footer">
+                    <div class="card-price">FROM <span>₹1,95,000</span></div>
+                    <button class="card-view-btn">VIEW →</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <div class="footer-logo">ROAMIFY</div>
+    <p>© 2025 ROAMIFY · TRAVEL REDEFINED</p>
+    <p>KEEP EXPLORING THE WORLD</p>
+</footer>
+
+<script>
+function goToPage(page) { window.location.href = page; }
+
+// Filter buttons (UI only — extend with data attributes for full filtering)
+document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    });
+});
+</script>
+</body>
+</html>
